@@ -148,3 +148,6 @@ Local study overview tracking generated sessions, flashcard sets, and practice q
 - Export study notes and flashcards as PDF or Markdown files.
 - User authentication and cloud-synced study history.
 - Difficulty level selector (Beginner, Intermediate, Advanced) for quizzes and interview prep.
+## 🚀 Live Demo
+
+[Open LearnLoop AI](https://learn-loop-ai-seven.vercel.app/)
