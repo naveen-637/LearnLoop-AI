@@ -24,8 +24,7 @@ import FlashcardsView from "./components/FlashcardsView";
 import QuizView from "./components/QuizView";
 import "./App.css";
 
-const API_BASE = "http://localhost:5000";
-
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 const features = [
   { id: "explain", title: "Simple Explanation", description: "Understand difficult topics easily.", icon: BookOpen },
   { id: "summary", title: "Smart Summary", description: "Get the important points quickly.", icon: FileText },
@@ -236,15 +235,14 @@ function App() {
           <span>AI Learning Studio</span>
           <div className="status">
             <span
-              className={`status-dot ${
-                backendOnline === false ? "offline" : ""
-              }`}
+              className={`status-dot ${backendOnline === false ? "offline" : ""
+                }`}
             />
             {backendOnline === null
               ? "Checking backend..."
               : backendOnline
-              ? "AI connected"
-              : "Backend offline"}
+                ? "AI connected"
+                : "Backend offline"}
           </div>
         </header>
 
@@ -339,146 +337,146 @@ function App() {
 
           {activeTab === "studio" && (
             <>
-          <div className="welcome">
-            <div className="eyebrow"><Sparkles size={15} /> YOUR PERSONAL AI STUDY PARTNER</div>
-            <h1>Learn smarter.<br /><span>Grow faster.</span></h1>
-            <p>Turn any topic into simple explanations, useful notes, and practice questions.</p>
-          </div>
-
-          <div className="section-heading">
-            <div><h2>What do you want to learn?</h2><p>Choose a learning tool to get started.</p></div>
-          </div>
-
-          <div className="feature-grid">
-            {features.map((feature) => {
-              const Icon = feature.icon;
-              return (
-                <button
-                  key={feature.id}
-                  type="button"
-                  className={`feature-card ${selected === feature.id ? "selected" : ""}`}
-                  onClick={() => setSelected(feature.id)}
-                >
-                  <div className="feature-icon"><Icon size={21} /></div>
-                  <strong>{feature.title}</strong>
-                  <small>{feature.description}</small>
-                </button>
-              );
-            })}
-          </div>
-
-          <section className="input-panel">
-            <div className="input-heading">
-              <div>
-                <h2>Start learning</h2>
-                <p>Enter a topic or paste your study material.</p>
+              <div className="welcome">
+                <div className="eyebrow"><Sparkles size={15} /> YOUR PERSONAL AI STUDY PARTNER</div>
+                <h1>Learn smarter.<br /><span>Grow faster.</span></h1>
+                <p>Turn any topic into simple explanations, useful notes, and practice questions.</p>
               </div>
-              <span className="ai-label"><Sparkles size={14} /> AI POWERED</span>
-            </div>
 
-            <textarea
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-              placeholder="Example: Explain Java OOP concepts with simple examples..."
-              disabled={loading}
-            />
-
-            <div className="input-footer">
-              <span>{topic.length} characters</span>
-              <div className="input-actions">
-                {(topic || result || error) && (
-                  <button
-                    type="button"
-                    className="secondary-btn"
-                    onClick={handleClear}
-                    disabled={loading}
-                  >
-                    <Trash2 size={14} /> Clear
-                  </button>
-                )}
-                <button
-                  type="button"
-                  className="generate-btn"
-                  disabled={!topic.trim() || loading}
-                  onClick={handleGenerate}
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 size={16} className="spin" /> Generating...
-                    </>
-                  ) : (
-                    <>
-                      <Send size={16} /> Generate learning content
-                    </>
-                  )}
-                </button>
+              <div className="section-heading">
+                <div><h2>What do you want to learn?</h2><p>Choose a learning tool to get started.</p></div>
               </div>
-            </div>
-          </section>
 
-          {loading && (
-            <section className="result-panel loading-panel">
-              <Loader2 size={26} className="spin accent-icon" />
-              <div>
-                <strong>Generating {activeFeature?.title}...</strong>
-                <small>LearnLoop AI is preparing your study material.</small>
+              <div className="feature-grid">
+                {features.map((feature) => {
+                  const Icon = feature.icon;
+                  return (
+                    <button
+                      key={feature.id}
+                      type="button"
+                      className={`feature-card ${selected === feature.id ? "selected" : ""}`}
+                      onClick={() => setSelected(feature.id)}
+                    >
+                      <div className="feature-icon"><Icon size={21} /></div>
+                      <strong>{feature.title}</strong>
+                      <small>{feature.description}</small>
+                    </button>
+                  );
+                })}
               </div>
-            </section>
-          )}
 
-          {error && !loading && (
-            <section className="result-panel error-panel">
-              <div className="error-info">
-                <AlertCircle size={20} />
-                <div>
-                  <strong>Something went wrong</strong>
-                  <p>{error}</p>
+              <section className="input-panel">
+                <div className="input-heading">
+                  <div>
+                    <h2>Start learning</h2>
+                    <p>Enter a topic or paste your study material.</p>
+                  </div>
+                  <span className="ai-label"><Sparkles size={14} /> AI POWERED</span>
                 </div>
-              </div>
-              <button type="button" className="retry-btn" onClick={handleGenerate}>
-                <RotateCcw size={14} /> Retry
-              </button>
-            </section>
-          )}
 
-          {!loading && !error && !result && (
-            <section className="empty-state">
-              <Sparkles size={20} className="accent-icon" />
-              <p>
-                Select a learning mode above, enter any topic, and click{" "}
-                <strong>Generate learning content</strong> to begin.
-              </p>
-            </section>
-          )}
-
-          {!loading && !error && result && (
-            <section className="result-panel">
-              <div className="result-header">
-                <div>
-                  <span className="result-badge">{activeFeature?.title}</span>
-                  <h3>Generated Study Material</h3>
-                </div>
-                <button type="button" className="secondary-btn" onClick={handleCopy}>
-                  {copied ? <Check size={14} /> : <Copy size={14} />}
-                  {copied ? "Copied!" : "Copy"}
-                </button>
-              </div>
-
-              {resultMode === "flashcards" && result?.cards ? (
-                <FlashcardsView cards={result.cards} />
-              ) : resultMode === "quiz" && result?.questions ? (
-                <QuizView questions={result.questions} />
-              ) : (
-                <TextResultView
-                  content={typeof result === "string" ? result : JSON.stringify(result, null, 2)}
+                <textarea
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                  placeholder="Example: Explain Java OOP concepts with simple examples..."
+                  disabled={loading}
                 />
-              )}
-            </section>
-          )}
 
-          <p className="footer-note">
-            <Sparkles size={14} /> Learn something new today. One concept at a time.
-          </p>
+                <div className="input-footer">
+                  <span>{topic.length} characters</span>
+                  <div className="input-actions">
+                    {(topic || result || error) && (
+                      <button
+                        type="button"
+                        className="secondary-btn"
+                        onClick={handleClear}
+                        disabled={loading}
+                      >
+                        <Trash2 size={14} /> Clear
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="generate-btn"
+                      disabled={!topic.trim() || loading}
+                      onClick={handleGenerate}
+                    >
+                      {loading ? (
+                        <>
+                          <Loader2 size={16} className="spin" /> Generating...
+                        </>
+                      ) : (
+                        <>
+                          <Send size={16} /> Generate learning content
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              {loading && (
+                <section className="result-panel loading-panel">
+                  <Loader2 size={26} className="spin accent-icon" />
+                  <div>
+                    <strong>Generating {activeFeature?.title}...</strong>
+                    <small>LearnLoop AI is preparing your study material.</small>
+                  </div>
+                </section>
+              )}
+
+              {error && !loading && (
+                <section className="result-panel error-panel">
+                  <div className="error-info">
+                    <AlertCircle size={20} />
+                    <div>
+                      <strong>Something went wrong</strong>
+                      <p>{error}</p>
+                    </div>
+                  </div>
+                  <button type="button" className="retry-btn" onClick={handleGenerate}>
+                    <RotateCcw size={14} /> Retry
+                  </button>
+                </section>
+              )}
+
+              {!loading && !error && !result && (
+                <section className="empty-state">
+                  <Sparkles size={20} className="accent-icon" />
+                  <p>
+                    Select a learning mode above, enter any topic, and click{" "}
+                    <strong>Generate learning content</strong> to begin.
+                  </p>
+                </section>
+              )}
+
+              {!loading && !error && result && (
+                <section className="result-panel">
+                  <div className="result-header">
+                    <div>
+                      <span className="result-badge">{activeFeature?.title}</span>
+                      <h3>Generated Study Material</h3>
+                    </div>
+                    <button type="button" className="secondary-btn" onClick={handleCopy}>
+                      {copied ? <Check size={14} /> : <Copy size={14} />}
+                      {copied ? "Copied!" : "Copy"}
+                    </button>
+                  </div>
+
+                  {resultMode === "flashcards" && result?.cards ? (
+                    <FlashcardsView cards={result.cards} />
+                  ) : resultMode === "quiz" && result?.questions ? (
+                    <QuizView questions={result.questions} />
+                  ) : (
+                    <TextResultView
+                      content={typeof result === "string" ? result : JSON.stringify(result, null, 2)}
+                    />
+                  )}
+                </section>
+              )}
+
+              <p className="footer-note">
+                <Sparkles size={14} /> Learn something new today. One concept at a time.
+              </p>
             </>
           )}
         </section>
