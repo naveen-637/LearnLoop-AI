@@ -603,7 +603,7 @@ button {
 /* Text result formatting */
 .text-result {
   font-size: 14px;
-  line-height: 1.75;
+  line-height: 1.65;
   color: #dce0f2;
 }
 
@@ -618,7 +618,7 @@ button {
 .res-h4 { font-size: 14px; color: #a99aff; }
 
 .res-p {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
 }
 
 .res-bullet {
@@ -1082,7 +1082,7 @@ button {
 /* Text result formatting */
 .text-result {
   font-size: 14px;
-  line-height: 1.75;
+  line-height: 1.65;
   color: #dce0f2;
 }
 
@@ -1097,7 +1097,7 @@ button {
 .res-h4 { font-size: 14px; color: #a99aff; }
 
 .res-p {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
 }
 
 .res-bullet {
@@ -1465,4 +1465,53 @@ button {
   .stats-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Clean code blocks, horizontal rules, and numbered lists */
+.code-block {
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 1px solid #282a42;
+  background: #090b14;
+  overflow: hidden;
+}
+
+.code-lang {
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #a99aff;
+  background: #131526;
+  border-bottom: 1px solid #23253a;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 14px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #e4e6f5;
+}
+
+.res-hr {
+  border: 0;
+  border-top: 1px solid #26283e;
+  margin: 16px 0;
+}
+
+.res-numbered {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.num-label {
+  color: #a99aff;
+  font-weight: 600;
+  flex-shrink: 0;
 }
