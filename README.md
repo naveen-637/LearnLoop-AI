@@ -126,10 +126,20 @@ Open `http://localhost:5173` in your browser.
 
 ## Screenshots
 
-> Add screenshots of your running application here:
-> - `![AI Learning Studio](./screenshots/studio.png)`
-> - `![Flashcards Mode](./screenshots/flashcards.png)`
-> - `![Practice Quiz Mode](./screenshots/quiz.png)`
+### AI Learning Studio Homepage
+Overview of the dark-themed workspace and the five AI-powered learning modes.
+
+![AI Learning Studio Homepage](./screenshots/studio-home.png)
+
+### Learning Input Interface
+Topic and study-material input panel with character counter and mode selection.
+
+![Learning Input Interface](./screenshots/studio-input.png)
+
+### My Learning Dashboard
+Local study overview tracking generated sessions, flashcard sets, and practice quizzes.
+
+![My Learning Dashboard](./screenshots/my-learning.png)
 
 ---
 
